@@ -12,8 +12,8 @@ images/arte/*.bmp
 images/perfil.*
 images/avatar.png
 
-# Capturas de producto en PNG: se sirven en .webp
-images/exceldash05.png
-images/quotecraft04.png
-images/stockbase01.png
-images/pomcasio01.png
+# Capturas originales de los proyectos: la web sirve las .webp
+# que genera tools/build-gallery.py en images/proyectos/web/
+images/proyectos/*.png
+images/proyectos/*.jpg
+images/proyectos/*.jpeg

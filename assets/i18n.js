@@ -28,6 +28,9 @@ window.I18N = {
     'a11y.sound': 'Activar o desactivar los sonidos de interfaz',
     'a11y.langES': 'Ver la página en español',
     'a11y.langEN': 'View this page in English',
+    'a11y.lbClose': 'Cerrar visor',
+    'a11y.lbPrev': 'Imagen anterior',
+    'a11y.lbNext': 'Imagen siguiente',
 
     'roles': [
       'Software Engineer',
@@ -164,6 +167,9 @@ window.I18N = {
     'a11y.sound': 'Turn interface sounds on or off',
     'a11y.langES': 'Ver la página en español',
     'a11y.langEN': 'View this page in English',
+    'a11y.lbClose': 'Close viewer',
+    'a11y.lbPrev': 'Previous image',
+    'a11y.lbNext': 'Next image',
 
     'roles': [
       'Software Engineer',

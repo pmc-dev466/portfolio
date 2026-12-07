@@ -151,6 +151,8 @@ Las cards viven en `index.html`, en `<section id="proyectos">`; sus textos en
 
 Para la imagen: deja una captura en `images/proyectos/` con el nombre del proyecto y
 ejecuta `python tools/build-gallery.py`. Se optimiza sola a `images/proyectos/web/`.
+El original no se sube al repositorio (está en `.gitignore`): guárdalo en local
+por si hay que regenerar la versión optimizada.
 
 **Las capturas verticales (de móvil) se componen automáticamente** sobre el lienzo
 apaisado de la card: escaladas enteras, con esquinas redondeadas y sombra, sobre un

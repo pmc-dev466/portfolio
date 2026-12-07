@@ -45,6 +45,7 @@
      arrancar, antes de que corra el bloque del contador. */
   let visitorValue = null;
   let lbIndex = 0;
+  let lbOpener = null;               /* elemento con foco antes de abrir el visor */
   /* window.GALLERY lo genera tools/build-gallery.py (assets/gallery.js).
      CONFIG.gallery, si tiene contenido, manda sobre él. */
   let galleryItems = (CONFIG.gallery && CONFIG.gallery.length)
@@ -232,6 +233,7 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'gallery-item';
+      btn.dataset.index = String(index);
       btn.setAttribute('aria-label', item.title || 'Imagen ' + (index + 1));
 
       const img = document.createElement('img');
@@ -248,12 +250,17 @@
     });
   }
 
+  /* El visor es un <dialog> nativo. showModal() lo pone en la capa superior
+     y vuelve inerte el resto del documento: el foco no puede salir a la
+     página y los lectores de pantalla solo ven el visor. Todas las vías de
+     cierre (botón, Escape, clic fuera) acaban en el evento 'close'. */
   function openLightbox(index) {
     const box = $('lightbox');
-    if (!box || !galleryItems.length) return;
+    if (!box || !galleryItems.length || box.open) return;
     lbIndex = index;
+    lbOpener = document.activeElement;
     paintLightbox();
-    box.classList.add('open');
+    box.showModal();
     document.body.classList.add('no-scroll');
     const closeBtn = $('lb-close');
     if (closeBtn) closeBtn.focus();
@@ -261,9 +268,17 @@
 
   function closeLightbox() {
     const box = $('lightbox');
-    if (!box) return;
-    box.classList.remove('open');
-    document.body.classList.remove('no-scroll');
+    if (box && box.open) box.close();
+  }
+
+  /* Devuelve el foco a la miniatura de la imagen que se estaba viendo
+     (puede no ser la que abrió el visor si se ha navegado con las flechas). */
+  function restoreLightboxFocus() {
+    const grid = $('gallery');
+    const thumb = grid && grid.querySelector('.gallery-item[data-index="' + lbIndex + '"]');
+    const target = thumb || (lbOpener && lbOpener.isConnected ? lbOpener : null);
+    lbOpener = null;
+    if (target) target.focus();
   }
 
   function moveLightbox(step) {
@@ -295,11 +310,19 @@
     if (prev) prev.addEventListener('click', function () { moveLightbox(-1); });
     if (next) next.addEventListener('click', function () { moveLightbox(1); });
 
+    /* El <dialog> ocupa toda la pantalla: un clic que cae en él y no en la
+       imagen o los botones es un clic en el fondo. */
     box.addEventListener('click', function (e) { if (e.target === box) closeLightbox(); });
 
-    document.addEventListener('keydown', function (e) {
-      if (!box.classList.contains('open')) return;
-      if (e.key === 'Escape') { e.preventDefault(); closeLightbox(); }
+    box.addEventListener('close', function () {
+      document.body.classList.remove('no-scroll');
+      restoreLightboxFocus();
+    });
+
+    /* Escape lo gestiona el navegador (evento 'cancel' → 'close').
+       El listener vive en el propio diálogo: con el modal abierto el foco
+       siempre está dentro. */
+    box.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowLeft') { e.preventDefault(); moveLightbox(-1); }
       if (e.key === 'ArrowRight') { e.preventDefault(); moveLightbox(1); }
     });
