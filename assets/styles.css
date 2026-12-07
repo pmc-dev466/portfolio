@@ -840,6 +840,65 @@ footer { border-top: 1px solid var(--border-soft); padding: var(--sp-md) 0 var(-
 
 .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
 
+/* ── Ilustración del footer ──
+   Dibujo de línea en SVG en línea para que herede los tokens del tema.
+   Rellenos con la superficie (tapan lo que hay detrás), trazo de tinta
+   y dos acentos: el sol y la cúpula de la catedral. */
+footer { border-top: 0; padding-top: 0; }
+
+.footer-scene {
+  max-width: 1200px; margin: 0 auto var(--sp-md);
+  border-bottom: 1px solid var(--border-soft);
+  overflow: hidden;
+}
+
+.footer-art {
+  display: block; width: 100%; height: auto;
+  --art-accent: #e4572e;
+  --art-gold: #d9a23d;
+}
+@media (max-width: 640px) { .footer-art { height: 190px; } }
+
+.footer-art .b { fill: var(--surface); stroke: var(--ink); stroke-width: 1.1; }
+.footer-art .l { fill: none; stroke: var(--ink); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+.footer-art .w { fill: none; stroke: var(--secondary); stroke-width: 0.9; }
+.footer-art .t { fill: none; stroke: var(--secondary); stroke-width: 0.8; stroke-linecap: round; }
+.footer-art .dome { fill: var(--art-gold); stroke: var(--ink); stroke-width: 1.1; }
+.footer-art .sun { fill: var(--art-accent); }
+.footer-art .umbrella { fill: var(--art-accent); stroke: var(--ink); stroke-width: 1; }
+.footer-art .gull { fill: none; stroke: var(--ink); stroke-width: 1; stroke-linecap: round; }
+
+/* Movimiento: lento y en bucle; con «reducir movimiento» la escena queda fija */
+.footer-art .cyclist { animation: artRide 26s linear infinite; }
+.footer-art .walker  { animation: artWalk 70s linear infinite; }
+.footer-art .boat    { animation: artBoat 60s ease-in-out infinite alternate; }
+.footer-art .sail    { animation: artSail 110s ease-in-out infinite alternate; }
+.footer-art .wave    { animation: artWave 5s linear infinite; }
+.footer-art .wave:nth-child(3n) { animation-duration: 8s; }
+.footer-art .wave:nth-child(3n+1) { animation-duration: 6.5s; animation-direction: reverse; }
+.footer-art .clouds  { animation: artCloud 90s ease-in-out infinite alternate; }
+.footer-art .gulls   { animation: artGulls 40s ease-in-out infinite alternate; }
+.footer-art .gull    { transform-box: fill-box; transform-origin: center; animation: artFlap 0.9s ease-in-out infinite alternate; }
+.footer-art .g1, .footer-art .g4 { animation-delay: -0.4s; }
+.footer-art .g2 { animation-delay: -0.7s; }
+
+@keyframes artRide  { from { transform: translateX(-40px); } to { transform: translateX(1240px); } }
+@keyframes artWalk  { from { transform: translateX(1180px); } to { transform: translateX(-30px); } }
+@keyframes artBoat  { from { transform: translate(120px, 0); } 50% { transform: translate(560px, 2px); } to { transform: translate(1010px, 0); } }
+@keyframes artSail  { from { transform: translateX(330px); } to { transform: translateX(860px); } }
+@keyframes artWave  { from { transform: translateX(0); } to { transform: translateX(-40px); } }
+@keyframes artCloud { from { transform: translateX(0); } to { transform: translateX(60px); } }
+@keyframes artGulls { from { transform: translate(0, 0); } to { transform: translate(140px, -10px); } }
+@keyframes artFlap  { from { transform: scaleY(1); } to { transform: scaleY(-0.4); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-art * { animation: none !important; }
+  .footer-art .cyclist { transform: translateX(420px); }
+  .footer-art .walker  { transform: translateX(860px); }
+  .footer-art .boat    { transform: translateX(300px); }
+  .footer-art .sail    { transform: translateX(760px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
