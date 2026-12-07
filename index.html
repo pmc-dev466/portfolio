@@ -528,38 +528,6 @@
         </div>
 
         <p class="contact-note" data-i18n="contact.note">Cádiz, España · Trabajo actual en iConsulting365, Sevilla</p>
-
-        <div class="form-panel">
-          <h3 data-i18n="form.title">Escríbeme</h3>
-          <p class="hint" data-i18n="form.hint">¿Prefieres escribir? Rellena el formulario y te contesto al correo que dejes.</p>
-
-          <form id="contact-form" novalidate>
-            <div class="field">
-              <label for="cf-name" data-i18n="form.name">Nombre</label>
-              <input type="text" id="cf-name" name="name" autocomplete="name" data-i18n-ph="form.name.ph" required placeholder="Tu nombre">
-            </div>
-            <div class="field">
-              <label for="cf-email" data-i18n="form.email">Email</label>
-              <input type="email" id="cf-email" name="email" autocomplete="email" data-i18n-ph="form.email.ph" required placeholder="tu@correo.com">
-            </div>
-            <div class="field">
-              <label for="cf-message" data-i18n="form.message">Mensaje</label>
-              <textarea id="cf-message" name="message" data-i18n-ph="form.message.ph" required placeholder="Cuéntame en qué estás pensando…"></textarea>
-            </div>
-
-            <!-- Trampa antispam: si se rellena, no se envía -->
-            <input type="text" name="botcheck" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true">
-
-            <button class="btn" type="submit" id="cf-submit">
-              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M21 3 10.5 13.5M21 3l-6.8 18-3.7-7.5L3 9.8 21 3Z" />
-              </svg>
-              <span data-i18n="form.submit">Enviar mensaje</span>
-            </button>
-
-            <p class="form-status" id="cf-status" role="status" aria-live="polite"></p>
-          </form>
-        </div>
       </div>
     </section>
 

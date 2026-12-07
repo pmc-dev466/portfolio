@@ -12,7 +12,7 @@ Portfolio personal de un ingeniero de software backend. HTML, CSS y JavaScript p
 - **Galería de arte generativo** con visor a pantalla completa
 - **Página 404 con un Snake jugable** — teclado, cruceta y gestos táctiles
 - **Sonidos de interfaz de 8 bits** sintetizados con Web Audio, apagados por defecto
-- Reproductor de Spotify, contador de visitas y formulario de contacto sin backend
+- Reproductor de Spotify y contador de visitas
 - Responsive verificado a 1280, 768 y 390 px
 
 ## Stack
@@ -133,10 +133,8 @@ En `assets/app.js`, al principio:
 
 ```js
 const CONFIG = {
-  web3formsKey:     '',   // formulario real; vacío = abre el cliente de correo
   cfBeaconToken:    '',   // Cloudflare Web Analytics; vacío = no carga nada
   visitorNamespace: '',   // contador de visitas
-  email:            '…'
 };
 ```
 
