@@ -179,6 +179,7 @@ h1, h2, h3, h4 { font-family: var(--font-sans); font-weight: 600; color: var(--i
   color: var(--body);
 }
 .prose strong { color: var(--tertiary); font-weight: 550; }
+.section-lead { margin-bottom: var(--sp-md); }
 
 section { padding-bottom: var(--sp-xl); }
 
@@ -706,43 +707,6 @@ body.no-scroll { overflow: hidden; }
   margin-bottom: var(--sp-lg);
 }
 
-.form-panel { border: 1px solid var(--border); border-radius: var(--r-lg); padding: var(--sp-md); }
-
-.form-panel h3 {
-  font-family: var(--font-sans);
-  font-size: 16px; font-weight: 600; color: var(--on-surface); margin-bottom: 6px;
-}
-
-.form-panel .hint {
-  font-family: var(--font-sans);
-  font-size: 14px; font-weight: 450; line-height: 1.7;
-  color: var(--body); margin-bottom: var(--sp-md);
-}
-
-.field { margin-bottom: var(--sp-sm); }
-
-.field label {
-  display: block;
-  font-family: var(--font-mono); font-size: 11px;
-  letter-spacing: 0.12em; text-transform: uppercase;
-  color: var(--secondary); margin-bottom: var(--sp-xs);
-}
-
-.field input, .field textarea {
-  width: 100%;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--r-sm);
-  padding: 9px 12px;
-  font-family: var(--font-sans);
-  font-size: 15px; font-weight: 450; line-height: 1.6;
-  color: var(--on-surface);
-  transition: border-color 0.2s ease, background 0.25s ease;
-}
-.field input::placeholder, .field textarea::placeholder { color: var(--secondary); opacity: 0.75; }
-.field input:focus, .field textarea:focus { border-color: var(--tertiary); outline: none; }
-.field textarea { resize: vertical; min-height: 108px; }
-
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 9px;
   height: 40px; padding: 8px 16px;
@@ -755,14 +719,6 @@ body.no-scroll { overflow: hidden; }
 .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 .btn svg { width: 15px; height: 15px; stroke: currentColor; stroke-width: 1.5; fill: none; }
 
-.form-status {
-  font-family: var(--font-mono); font-size: 12px; line-height: 1.6;
-  color: var(--secondary); margin-top: var(--sp-sm); min-height: 19px;
-}
-.form-status.ok { color: #16a34a; }
-.form-status.err { color: #dc2626; }
-:root[data-theme='dark'] .form-status.ok { color: #4ade80; }
-:root[data-theme='dark'] .form-status.err { color: #f87171; }
 
 /* ═══════════════════════════════════════════════════════════════
    CIERRE

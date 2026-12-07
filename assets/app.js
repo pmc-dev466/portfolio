@@ -12,12 +12,6 @@
     gallery: [],
     galleryPlaceholders: 6,
 
-    /* ── Formulario ──
-       Access key de web3forms.com (gratis). Si se queda vacío, el botón
-       abre el cliente de correo del visitante con el mensaje ya compuesto. */
-    web3formsKey: '',
-    email: 'pejemuci@hotmail.com',
-
     /* ── Contador de visitas ── (abacus.jasoncameron.dev, sin registro) */
     visitorNamespace: 'pjmc-portfolio',
     visitorKey: 'visitas',
@@ -386,69 +380,6 @@
       if (el.matches('.topnav a, .footer-links a, .socials a, .link-more')) sfx.play('nav');
       else if (el.matches('.lightbox-btn')) sfx.play('back');
       else sfx.play('select');
-    });
-  })();
-
-  /* ═══════════════════════════════════════════════════════════════
-     FORMULARIO
-     ═══════════════════════════════════════════════════════════════ */
-  (function contactForm() {
-    const form = $('contact-form');
-    const status = $('cf-status');
-    const submit = $('cf-submit');
-    if (!form) return;
-
-    const setStatus = function (msg, kind) {
-      status.textContent = msg;
-      status.className = 'form-status' + (kind ? ' ' + kind : '');
-    };
-
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-
-      const name = form.name.value.trim();
-      const email = form.email.value.trim();
-      const message = form.message.value.trim();
-
-      if (form.botcheck.value) return;                /* trampa antispam */
-
-      if (!name || !email || !message) { setStatus(t('form.err.required'), 'err'); return; }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setStatus(t('form.err.email'), 'err'); return; }
-
-      const subject = t('form.subject') + name;
-
-      if (!CONFIG.web3formsKey) {
-        const body = message + '\n\n—\n' + name + '\n' + email;
-        window.location.href = 'mailto:' + CONFIG.email
-          + '?subject=' + encodeURIComponent(subject)
-          + '&body=' + encodeURIComponent(body);
-        setStatus(t('form.opening'));
-        return;
-      }
-
-      submit.disabled = true;
-      setStatus(t('form.sending'));
-
-      fetch('https://api.web3forms.com/submit', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({
-          access_key: CONFIG.web3formsKey,
-          subject: subject,
-          from_name: name,
-          name: name,
-          email: email,
-          message: message
-        })
-      })
-        .then(r => r.json())
-        .then(function (d) {
-          if (!d.success) throw new Error(d.message || 'error');
-          form.reset();
-          setStatus(t('form.ok'), 'ok');
-        })
-        .catch(function () { setStatus(t('form.fail') + CONFIG.email, 'err'); })
-        .finally(function () { submit.disabled = false; });
     });
   })();
 

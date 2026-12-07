@@ -17,8 +17,13 @@
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
 
+# Content-Security-Policy: el sha256 es el del script inline que fija el tema
+# en el <head> de index.html y 404.html. Si cambias ese script, recalcula el
+# hash (ver README, «Seguridad») o el tema dejará de aplicarse antes del
+# primer pintado.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: geolocation=(), microphone=(), camera=()
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-vgZo4ckqsMYx/fD7P9LyfnHX2WuEQlHQ3ELYTfkTNJI=' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://abacus.jasoncameron.dev https://cloudflareinsights.com; frame-src https://open.spotify.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests
