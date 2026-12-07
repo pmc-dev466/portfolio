@@ -202,7 +202,7 @@ section { padding-bottom: var(--sp-xl); }
   display: flex; align-items: center; justify-content: space-between; gap: var(--sp-sm);
 }
 
-.topnav { display: flex; gap: 20px; min-width: 0; }
+.topnav { position: relative; display: flex; gap: 20px; min-width: 0; }
 
 .topnav a {
   font-family: var(--font-mono); font-size: 14px;
@@ -252,7 +252,15 @@ section { padding-bottom: var(--sp-xl); }
   .topnav {
     gap: 16px; overflow-x: auto; scrollbar-width: none;
     -webkit-overflow-scrolling: touch;
+    /* Sin barra visible, el degradado del borde avisa de que hay más
+       enlaces; app.js lleva el activo a la vista al hacer scroll. */
+    padding-right: 28px;
+    --fade-l: #000; --fade-r: transparent;
+    -webkit-mask-image: linear-gradient(90deg, var(--fade-l), #000 24px, #000 calc(100% - 36px), var(--fade-r));
+    mask-image: linear-gradient(90deg, var(--fade-l), #000 24px, #000 calc(100% - 36px), var(--fade-r));
   }
+  .topnav.scrolled-x { --fade-l: transparent; }
+  .topnav.at-end { --fade-r: #000; }
   .topnav::-webkit-scrollbar { display: none; }
   .topnav a { font-size: 13px; white-space: nowrap; }
   .topbar-tools { padding-right: var(--gutter); }
@@ -356,17 +364,51 @@ section { padding-bottom: var(--sp-xl); }
    ICONOS DE TECNOLOGÍA — logos reales a color
    Son la única fuente de croma de la página.
    ═══════════════════════════════════════════════════════════════ */
-.tech-grid { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+/* Stack agrupado por área: etiqueta mono a la izquierda y logos con su
+   nombre debajo. En móvil la etiqueta pasa encima de su fila. */
+.stack-groups {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 18px var(--sp-sm);
+}
 
-.tech-grid img {
-  width: 34px; height: 34px;
+.stack-group { display: contents; }
+
+.stack-groups dt {
+  font-family: var(--font-mono); font-size: 11px;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--secondary);
+  padding-top: 9px;
+}
+
+.stack-groups ul { display: flex; flex-wrap: wrap; gap: 12px 8px; }
+
+.stack-groups li {
+  width: 72px;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  font-family: var(--font-mono); font-size: 10.5px; line-height: 1.25;
+  color: var(--secondary); text-align: center;
+}
+
+.stack-groups img {
+  width: 30px; height: 30px;
   object-fit: contain;
   background: var(--icon-tile);
   padding: var(--icon-tile-pad);
   border-radius: 7px;
   transition: transform 0.2s ease;
 }
-.tech-grid img:hover { transform: translateY(-2px); }
+.stack-groups li:hover img { transform: translateY(-2px); }
+.stack-groups li:hover { color: var(--tertiary); }
+
+@media (max-width: 560px) {
+  .stack-groups { grid-template-columns: 1fr; gap: 10px; }
+  .stack-groups dt { padding-top: 0; }
+  .stack-groups dd { margin-bottom: 8px; }
+  /* Cinco columnas fijas: ningún grupo deja un logo huérfano */
+  .stack-groups ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px 4px; }
+  .stack-groups li { width: auto; font-size: 10px; }
+}
 
 .tech-row { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
 

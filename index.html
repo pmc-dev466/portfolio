@@ -90,9 +90,9 @@
     <div class="topbar-inner">
       <nav class="topnav" aria-label="Navegación principal">
         <a href="#perfil" data-i18n="nav.profile">Perfil</a>
-        <a href="#stack" data-i18n="nav.stack">Stack</a>
         <a href="#experiencia" data-i18n="nav.experience">Experiencia</a>
         <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
+        <a href="#stack" data-i18n="nav.stack">Stack</a>
         <a href="#galeria" data-i18n="nav.gallery">Galería</a>
         <a href="#contacto" data-i18n="nav.contact">Contacto</a>
       </nav>
@@ -201,53 +201,6 @@
           </a>
         </div>
 
-      </div>
-    </section>
-
-    <!-- ═══ STACK ══════════════════════════════════════════════ -->
-    <section id="stack">
-      <div class="column">
-        <h2 class="section-label" data-i18n="label.stack">Stack técnico</h2>
-
-        <div class="tech-grid">
-          <img src="icons/java.svg" alt="Java" title="Java 21 / Java 8" loading="lazy">
-          <img src="icons/spring.svg" alt="Spring" title="Spring Boot · MVC · Security · Data" loading="lazy">
-          <img src="icons/hibernate.svg" alt="Hibernate" title="JPA / Hibernate" loading="lazy">
-          <img src="icons/oracle.svg" alt="Oracle" title="Oracle SQL" loading="lazy">
-          <img src="icons/mongodb.svg" alt="MongoDB" title="MongoDB" loading="lazy">
-          <img src="icons/docker.svg" alt="Docker" title="Docker" loading="lazy">
-          <img src="icons/azuredevops.svg" alt="Azure DevOps" title="Azure Pipelines · Azure Boards" loading="lazy">
-          <img src="icons/git.svg" alt="Git" title="Git" loading="lazy">
-          <img src="icons/junit.svg" alt="JUnit" title="JUnit" loading="lazy">
-          <img src="icons/sonarqube.svg" alt="SonarQube" title="SonarQube" loading="lazy">
-          <img src="icons/angular.svg" alt="Angular" title="Angular" loading="lazy">
-          <img src="icons/react.svg" alt="React" title="React" loading="lazy">
-          <img src="icons/javascript.svg" alt="JavaScript" title="JavaScript" loading="lazy">
-          <img src="icons/html5.svg" alt="HTML5" title="HTML5" loading="lazy">
-          <img src="icons/css3.svg" alt="CSS3" title="CSS3" loading="lazy">
-          <img src="icons/jira.svg" alt="Jira" title="Jira" loading="lazy">
-          <img src="icons/confluence.svg" alt="Confluence" title="Confluence" loading="lazy">
-          <img src="icons/postman.svg" alt="Postman" title="Postman" loading="lazy">
-          <img src="icons/intellij.svg" alt="IntelliJ IDEA" title="IntelliJ IDEA" loading="lazy">
-          <img src="icons/vscode.svg" alt="VS Code" title="Visual Studio Code" loading="lazy">
-        </div>
-
-        <p class="concepts" data-i18n-html="concepts"><b>Arquitectura</b> · Microservicios · Hexagonal · APIs REST · BFF<br><b>Calidad</b> · Mockito · Code review · Clean code<br><b>Metodologías</b> · Scrum · Kanban · Agile</p>
-      </div>
-    </section>
-
-        <!-- ═══ EDUCACIÓN ══════════════════════════════════════════ -->
-    <section id="educacion">
-      <div class="column">
-        <h2 class="section-label" data-i18n="label.education">Educación</h2>
-        <article class="entry">
-          <div class="entry-head">
-            <div class="entry-role"><span data-i18n="edu.role">Grado en Ingeniería Informática</span><span
-                class="sep">·</span><span class="company">Universidad de Sevilla</span></div>
-            <div class="entry-dates" data-i18n="edu.dates">2016 — 2022</div>
-          </div>
-          <div class="entry-place" data-i18n="edu.place">Mención en Ingeniería del Software</div>
-        </article>
       </div>
     </section>
 
@@ -450,6 +403,90 @@
           </article>
 
         </div>
+      </div>
+    </section>
+
+    <!-- ═══ STACK ══════════════════════════════════════════════ -->
+    <section id="stack">
+      <div class="column">
+        <h2 class="section-label" data-i18n="label.stack">Stack técnico</h2>
+
+        <!-- Logos agrupados por área. El nombre visible hace de texto
+             alternativo, por eso los <img> llevan alt vacío. -->
+        <dl class="stack-groups">
+          <div class="stack-group">
+            <dt data-i18n="stack.backend">Backend</dt>
+            <dd>
+              <ul>
+                <li title="Java 21 / Java 8"><img src="icons/java.svg" alt="" width="30" height="30" loading="lazy"><span>Java</span></li>
+                <li title="Spring Boot · MVC · Security · Data"><img src="icons/spring.svg" alt="" width="30" height="30" loading="lazy"><span>Spring</span></li>
+                <li title="JPA / Hibernate"><img src="icons/hibernate.svg" alt="" width="30" height="30" loading="lazy"><span>Hibernate</span></li>
+                <li title="JUnit"><img src="icons/junit.svg" alt="" width="30" height="30" loading="lazy"><span>JUnit</span></li>
+              </ul>
+            </dd>
+          </div>
+          <div class="stack-group">
+            <dt data-i18n="stack.data">Datos</dt>
+            <dd>
+              <ul>
+                <li title="Oracle SQL"><img src="icons/oracle.svg" alt="" width="30" height="30" loading="lazy"><span>Oracle</span></li>
+                <li title="MongoDB"><img src="icons/mongodb.svg" alt="" width="30" height="30" loading="lazy"><span>MongoDB</span></li>
+              </ul>
+            </dd>
+          </div>
+          <div class="stack-group">
+            <dt data-i18n="stack.devops">DevOps</dt>
+            <dd>
+              <ul>
+                <li title="Docker"><img src="icons/docker.svg" alt="" width="30" height="30" loading="lazy"><span>Docker</span></li>
+                <li title="Azure Pipelines · Azure Boards"><img src="icons/azuredevops.svg" alt="" width="30" height="30" loading="lazy"><span>Azure DevOps</span></li>
+                <li title="Git"><img src="icons/git.svg" alt="" width="30" height="30" loading="lazy"><span>Git</span></li>
+                <li title="SonarQube"><img src="icons/sonarqube.svg" alt="" width="30" height="30" loading="lazy"><span>SonarQube</span></li>
+              </ul>
+            </dd>
+          </div>
+          <div class="stack-group">
+            <dt data-i18n="stack.frontend">Frontend</dt>
+            <dd>
+              <ul>
+                <li title="Angular"><img src="icons/angular.svg" alt="" width="30" height="30" loading="lazy"><span>Angular</span></li>
+                <li title="React"><img src="icons/react.svg" alt="" width="30" height="30" loading="lazy"><span>React</span></li>
+                <li title="JavaScript"><img src="icons/javascript.svg" alt="" width="30" height="30" loading="lazy"><span>JavaScript</span></li>
+                <li title="HTML5"><img src="icons/html5.svg" alt="" width="30" height="30" loading="lazy"><span>HTML5</span></li>
+                <li title="CSS3"><img src="icons/css3.svg" alt="" width="30" height="30" loading="lazy"><span>CSS3</span></li>
+              </ul>
+            </dd>
+          </div>
+          <div class="stack-group">
+            <dt data-i18n="stack.tools">Herramientas</dt>
+            <dd>
+              <ul>
+                <li title="Jira"><img src="icons/jira.svg" alt="" width="30" height="30" loading="lazy"><span>Jira</span></li>
+                <li title="Confluence"><img src="icons/confluence.svg" alt="" width="30" height="30" loading="lazy"><span>Confluence</span></li>
+                <li title="Postman"><img src="icons/postman.svg" alt="" width="30" height="30" loading="lazy"><span>Postman</span></li>
+                <li title="IntelliJ IDEA"><img src="icons/intellij.svg" alt="" width="30" height="30" loading="lazy"><span>IntelliJ</span></li>
+                <li title="Visual Studio Code"><img src="icons/vscode.svg" alt="" width="30" height="30" loading="lazy"><span>VS Code</span></li>
+              </ul>
+            </dd>
+          </div>
+        </dl>
+
+        <p class="concepts" data-i18n-html="concepts"><b>Arquitectura</b> · Microservicios · Hexagonal · APIs REST · BFF<br><b>Calidad</b> · Mockito · Code review · Clean code<br><b>Metodologías</b> · Scrum · Kanban · Agile</p>
+      </div>
+    </section>
+
+    <!-- ═══ EDUCACIÓN ══════════════════════════════════════════ -->
+    <section id="educacion">
+      <div class="column">
+        <h2 class="section-label" data-i18n="label.education">Educación</h2>
+        <article class="entry">
+          <div class="entry-head">
+            <div class="entry-role"><span data-i18n="edu.role">Grado en Ingeniería Informática</span><span
+                class="sep">·</span><span class="company">Universidad de Sevilla</span></div>
+            <div class="entry-dates" data-i18n="edu.dates">2016 — 2022</div>
+          </div>
+          <div class="entry-place" data-i18n="edu.place">Mención en Ingeniería del Software</div>
+        </article>
       </div>
     </section>
 
