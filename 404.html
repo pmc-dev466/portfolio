@@ -111,6 +111,17 @@
   </main>
 
   <footer>
+    <!-- Footer ilustrado: el Campo del Sur de Cádiz en canvas, con el cielo
+         a la hora real de Cádiz y elementos interactivos. Lo dibuja
+         assets/footer-scene.js; el canvas es decorativo (aria-hidden) y el
+         control de hora es un deslizador normal, accesible con teclado. -->
+    <div class="footer-scene" id="footer-scene"></div>
+    <div class="scene-controls">
+      <label for="scene-time"><span data-i18n="scene.time">Hora en Cádiz</span> <output id="scene-time-label">--:--</output></label>
+      <input type="range" id="scene-time" min="0" max="1439" step="5" value="720">
+      <button type="button" class="scene-now" id="scene-now" hidden data-i18n="scene.now">Ahora</button>
+      <span class="scene-hint" data-i18n="scene.hint">Toca las ventanas, las campanas, el faro o las gaviotas.</span>
+    </div>
     <div class="footer-inner">
       <span data-i18n="footer.rights">© 2026 Pedro Jesús Muñoz Cifuentes</span>
       <div class="footer-links">
@@ -123,6 +134,7 @@
   <script src="assets/sfx.js"></script>
   <script src="assets/i18n.js"></script>
   <script src="assets/app.js"></script>
+  <script src="assets/footer-scene.js" defer></script>
   <script src="assets/arcade.js"></script>
 
 </body>

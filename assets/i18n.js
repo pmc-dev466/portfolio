@@ -48,6 +48,11 @@ window.I18N = {
     'bio.1': 'Ingeniero de Software con más de <strong>4 años de experiencia en backend con Java y Spring Boot</strong>, incluyendo diseño e implementación de arquitecturas de microservicios. Actualmente ejerzo como Analista de Software, lo que ha reforzado mi visión técnica desde la perspectiva de requisitos, viabilidad y calidad arquitectónica, además del liderazgo técnico y la mentoría dentro del equipo.',
 
     'label.stack': 'Stack técnico',
+    'stack.backend': 'Backend',
+    'stack.data': 'Datos',
+    'stack.devops': 'DevOps',
+    'stack.frontend': 'Frontend',
+    'stack.tools': 'Herramientas',
     'label.projects': 'Proyectos destacados',
     'label.gallery': 'Galería · Midjourney',
     'label.music': 'En bucle',
@@ -128,6 +133,9 @@ window.I18N = {
     'visitor.post': '',
 
     'footer.rights': '© 2026 Pedro Jesús Muñoz Cifuentes',
+    'scene.time': 'Hora en Cádiz',
+    'scene.now': 'Ahora',
+    'scene.hint': 'Toca las ventanas, las campanas, el faro o las gaviotas.',
 
     'err.lead': 'Esta página no existe. O la escribiste mal, o la moví y no dejé nota. Ya que estás aquí, hay una partida esperándote.',
     'err.home': 'Volver al inicio',
@@ -171,6 +179,11 @@ window.I18N = {
     'bio.1': 'Software Engineer with over <strong>4 years of backend experience in Java and Spring Boot</strong>, including the design and implementation of microservice architectures. I currently work as a Software Analyst, which has sharpened my technical judgement around requirements, feasibility and architectural quality, as well as technical leadership and mentoring within the team.',
 
     'label.stack': 'Tech stack',
+    'stack.backend': 'Backend',
+    'stack.data': 'Data',
+    'stack.devops': 'DevOps',
+    'stack.frontend': 'Frontend',
+    'stack.tools': 'Tools',
     'label.projects': 'Featured projects',
     'label.gallery': 'Gallery · Midjourney',
     'label.music': 'On repeat',
@@ -251,6 +264,9 @@ window.I18N = {
     'visitor.post': '',
 
     'footer.rights': '© 2026 Pedro Jesús Muñoz Cifuentes',
+    'scene.time': 'Time in Cádiz',
+    'scene.now': 'Now',
+    'scene.hint': 'Tap the windows, the bells, the lighthouse or the gulls.',
 
     'err.lead': 'This page does not exist. Either you mistyped it, or I moved it and left no note. Since you are here, there is a game waiting.',
     'err.home': 'Back to home',

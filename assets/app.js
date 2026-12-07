@@ -166,10 +166,32 @@
     const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
     if (!('IntersectionObserver' in window) || !sections.length) return;
 
+    /* En móvil el menú se desplaza en horizontal: el enlace activo se
+       centra en su propia franja sin mover la página (no scrollIntoView,
+       que también desplazaría el documento). */
+    const nav = document.querySelector('.topnav');
+    const keepInView = function (a) {
+      if (!a || !nav || nav.scrollWidth <= nav.clientWidth) return;
+      const left = a.offsetLeft - (nav.clientWidth - a.offsetWidth) / 2;
+      nav.scrollTo({ left: Math.max(0, left), behavior: reduced ? 'auto' : 'smooth' });
+    };
+
+    /* Los degradados de los bordes solo aparecen donde queda menú oculto */
+    if (nav) {
+      const edges = function () {
+        nav.classList.toggle('scrolled-x', nav.scrollLeft > 2);
+        nav.classList.toggle('at-end', nav.scrollLeft + nav.clientWidth >= nav.scrollWidth - 2);
+      };
+      nav.addEventListener('scroll', edges, { passive: true });
+      window.addEventListener('resize', edges);
+      edges();
+    }
+
     const io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
         links.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + entry.target.id));
+        keepInView(links.find(a => a.classList.contains('active')));
       });
     }, { rootMargin: '-20% 0px -70% 0px', threshold: 0 });
 
