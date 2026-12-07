@@ -412,6 +412,29 @@
      la inyección automática del plan gratuito excluye el tráfico de la UE,
      que es justo el que interesa aquí.
      ═══════════════════════════════════════════════════════════════ */
+  /* ═══════════════════════════════════════════════════════════════
+     ILUSTRACIÓN DEL FOOTER
+     Se pide al acercarse el footer y se inserta en línea para que herede
+     los colores del tema. Es del propio origen (connect-src 'self').
+     ═══════════════════════════════════════════════════════════════ */
+  (function footerArt() {
+    const box = $('footer-scene');
+    if (!box || !window.fetch) return;
+    const load = function () {
+      fetch('/assets/footer-art.svg')
+        .then(r => (r.ok ? r.text() : Promise.reject(r.status)))
+        .then(svg => { box.innerHTML = svg; box.classList.add('ready'); })
+        .catch(function () { box.hidden = true; });
+    };
+    if (!('IntersectionObserver' in window)) { load(); return; }
+    const io = new IntersectionObserver(function (entries) {
+      if (!entries.some(e => e.isIntersecting)) return;
+      io.disconnect();
+      load();
+    }, { rootMargin: '600px 0px' });
+    io.observe(box);
+  })();
+
   (function analytics() {
     const token = (CONFIG.cfBeaconToken || '').trim();
     if (!token) return;
