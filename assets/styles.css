@@ -503,18 +503,33 @@ section { padding-bottom: var(--sp-xl); }
   margin-top: var(--sp-sm);
 }
 
-/* Visor a pantalla completa */
+/* Visor a pantalla completa — <dialog> abierto con showModal().
+   Se anulan los estilos del navegador para que el propio diálogo sea la
+   capa oscura a pantalla completa; ::backdrop queda transparente.
+   Cerrado, el navegador lo saca con display:none (fuera del foco y del
+   árbol de accesibilidad), así que el display solo se fija en [open]. */
 .lightbox {
   position: fixed; inset: 0; z-index: 200;
-  display: flex; align-items: center; justify-content: center;
+  width: 100%; height: 100%;
+  max-width: none; max-height: none;
+  margin: 0; border: 0;
+  color: inherit;
+  align-items: center; justify-content: center;
   padding: var(--sp-md);
   background: rgba(8, 8, 8, 0.92);
   -webkit-backdrop-filter: blur(6px);
   backdrop-filter: blur(6px);
-  opacity: 0; pointer-events: none;
-  transition: opacity 0.22s ease;
+  opacity: 0;
+  /* allow-discrete anima también la entrada/salida de display y de la capa
+     superior; donde no se soporta, abre y cierra sin fundido */
+  transition:
+    opacity 0.22s ease,
+    display 0.22s ease allow-discrete,
+    overlay 0.22s ease allow-discrete;
 }
-.lightbox.open { opacity: 1; pointer-events: auto; }
+.lightbox[open] { display: flex; opacity: 1; }
+@starting-style { .lightbox[open] { opacity: 0; } }
+.lightbox::backdrop { background: transparent; }
 
 .lightbox img {
   max-width: min(1100px, 92vw);
