@@ -46,10 +46,10 @@
 
       <div class="topbar-tools">
         <div class="lang-switch" role="group" aria-label="Idioma">
-          <button type="button" data-lang="es" aria-pressed="true" data-i18n-title="a11y.langES">ES</button>
-          <button type="button" data-lang="en" aria-pressed="false" data-i18n-title="a11y.langEN">EN</button>
+          <button type="button" data-lang="es" aria-pressed="true" data-i18n-title="a11y.langES" title="Ver la página en español" aria-label="Ver la página en español">ES</button>
+          <button type="button" data-lang="en" aria-pressed="false" data-i18n-title="a11y.langEN" title="View this page in English" aria-label="View this page in English">EN</button>
         </div>
-        <button type="button" class="icon-btn" id="sfx-btn" aria-pressed="false" data-i18n-title="a11y.sound" title="Sonido">
+        <button type="button" class="icon-btn" id="sfx-btn" aria-pressed="false" data-i18n-title="a11y.sound" title="Activar o desactivar los sonidos de interfaz" aria-label="Activar o desactivar los sonidos de interfaz">
           <svg class="sfx-on" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M4 9v6h4l5 4V5L8 9H4Z" /><path d="M16.5 8.5a5 5 0 0 1 0 7" />
           </svg>
@@ -57,7 +57,7 @@
             <path d="M4 9v6h4l5 4V5L8 9H4Z" /><path d="m17 10 4 4M21 10l-4 4" />
           </svg>
         </button>
-        <button type="button" class="icon-btn" id="theme-btn" data-i18n-title="a11y.theme" title="Tema">
+        <button type="button" class="icon-btn" id="theme-btn" data-i18n-title="a11y.theme" title="Cambiar entre modo claro y oscuro" aria-label="Cambiar entre modo claro y oscuro">
           <svg class="moon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" />
           </svg>
@@ -74,10 +74,7 @@
     <section class="error-head">
       <div class="column">
         <h1 class="error-code">404</h1>
-        <p class="prose" data-i18n="err.lead">
-          Esta página no existe. O la escribiste mal, o la moví y no dejé nota.
-          Ya que estás aquí, hay una partida esperándote.
-        </p>
+        <p class="prose" data-i18n="err.lead">Esta página no existe. O la escribiste mal, o la moví y no dejé nota. Ya que estás aquí, hay una partida esperándote.</p>
         <div class="error-actions">
           <a class="btn" href="/"><span data-i18n="err.home">Volver al inicio</span></a>
           <a class="btn-ghost" href="/#proyectos" data-i18n="err.projects">Ver proyectos</a>

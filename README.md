@@ -49,7 +49,8 @@ Cero peticiones a terceros salvo el reproductor de Spotify y el contador de visi
 ├── images/
 │   └── arte/               Originales; las versiones web van en arte/web/
 └── tools/
-    └── build-gallery.py    Optimiza imágenes y genera el manifiesto
+    ├── build-gallery.py    Optimiza imágenes y genera el manifiesto
+    └── build-i18n.py       Copia los textos en español de i18n.js al HTML
 ```
 
 ## Desarrollo
@@ -69,19 +70,34 @@ Y abrir <http://localhost:4175>.
 
 > ### ⚠️ Lo primero que hay que saber
 >
-> **Todo el texto que se lee en pantalla está en `assets/i18n.js`, no en `index.html`.**
+> **Todo el texto que se lee en pantalla sale de `assets/i18n.js`, no de `index.html`.**
 >
-> En el HTML esos párrafos son huecos vacíos: `<p data-i18n-html="bio.1"></p>`. El texto
-> lo inserta JavaScript, que es lo que permite cambiar de idioma sin recargar.
+> El HTML lleva una copia del texto en español, generada por
+> `tools/build-i18n.py`, para que buscadores y lectores sin JavaScript vean el
+> contenido. Al cargar, JavaScript vuelve a escribir esos elementos desde `i18n.js`,
+> que es lo que permite cambiar de idioma sin recargar.
 >
-> Si editas una frase en `index.html` y no la ves cambiar, es por esto. En el HTML solo
-> están la estructura y los **metadatos para buscadores** (`<title>`, `description`,
-> Open Graph), que sí llevan texto propio y hay que mantener en sintonía a mano.
+> Si editas una frase directamente en `index.html`, el script la sobrescribirá la
+> próxima vez. En el HTML solo se editan a mano la estructura y los **metadatos para
+> buscadores** (`description`, Open Graph, JSON-LD), que hay que mantener en sintonía.
 
 ### Textos
 
 Todos viven en `assets/i18n.js`, **en los dos idiomas**. Para cambiar una frase, edítala
-en el bloque `es` y en el `en`.
+en el bloque `es` y en el `en`, y después vuelca el español al HTML:
+
+```bash
+python tools/build-i18n.py           # reescribe index.html y 404.html
+python tools/build-i18n.py --check   # solo comprueba; sale con 1 si hay desfase
+```
+
+No necesita dependencias. Solo toca el interior de los elementos con `data-i18n`,
+`data-i18n-html`, los atributos `placeholder`, `title` y `aria-label` de
+`data-i18n-ph` / `data-i18n-title`, `<html lang>`, el `<title>` de la portada y el
+primer rol del rotativo; el resto del archivo queda intacto. Es idempotente.
+
+Si se te olvida ejecutarlo, la web sigue funcionando (JavaScript pone el texto
+correcto), pero los buscadores indexarán el texto viejo.
 
 Después de tocar `i18n.js` —o cualquier CSS o JS— **sube el número de `?v=`** en
 `index.html` y `404.html`, o los visitantes que ya hayan entrado seguirán viendo la
