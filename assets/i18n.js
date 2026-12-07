@@ -7,7 +7,9 @@
  *   data-i18n-ph="clave"     → sustituye el placeholder
  *   data-i18n-title="clave"  → sustituye title y aria-label
  *
- * Para cambiar un texto, edítalo en los DOS idiomas.
+ * Para cambiar un texto, edítalo en los DOS idiomas y después ejecuta
+ *   python tools/build-i18n.py
+ * para copiar el español al HTML (lo que leen los buscadores).
  */
 window.I18N = {
 
