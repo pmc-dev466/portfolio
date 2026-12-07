@@ -160,7 +160,7 @@ button { background: none; border: none; cursor: pointer; }
    centrado de las flechas del visor.
    ═══════════════════════════════════════════════════════════════ */
 .lang-switch, .icon-btn, .socials a, .card-links a,
-.btn, .btn-ghost, .lightbox-btn {
+.btn, .btn-ghost, .lightbox-btn, .scene-now {
   border: 1px solid var(--press);
   border-radius: 0;
   box-shadow: 2px 2px 0 var(--press);
@@ -172,14 +172,14 @@ button { background: none; border: none; cursor: pointer; }
 .btn { --press: var(--secondary); border-color: var(--ink); background-color: var(--ink); color: var(--neutral); }
 
 .icon-btn:hover, .socials a:hover, .card-links a:hover,
-.btn:hover, .btn-ghost:hover, .lightbox-btn:hover,
+.btn:hover, .btn-ghost:hover, .lightbox-btn:hover, .scene-now:hover,
 .lang-switch:hover {
   translate: -1px -1px;
   box-shadow: 3px 3px 0 var(--press);
 }
 
 .icon-btn:active, .socials a:active, .card-links a:active,
-.btn:active, .btn-ghost:active, .lightbox-btn:active,
+.btn:active, .btn-ghost:active, .lightbox-btn:active, .scene-now:active,
 .lang-switch:active {
   translate: 2px 2px;
   box-shadow: 0 0 0 var(--press);
@@ -840,141 +840,42 @@ footer { border-top: 1px solid var(--border-soft); padding: var(--sp-md) 0 var(-
 
 .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
 
-/* ── Ilustración del footer ──
-   SVG generado por tools/build-footer-art.py e insertado por app.js.
-   Cada pieza lleva una clase; aquí se decide la paleta. Tema claro: día,
-   tinta cálida sobre papel. Tema oscuro: noche, edificios algo más claros
-   que el cielo, ventanas y farolas encendidas, luna, estrellas y faro. */
+/* ── Footer ilustrado (assets/footer-scene.js) ── */
 footer { border-top: 0; padding-top: 0; }
 
 .footer-scene {
-  max-width: 1400px; margin: 0 auto var(--sp-md);
-  aspect-ratio: 1400 / 300;
-  border-bottom: 1px solid var(--border-soft);
+  position: relative;
+  height: clamp(240px, 22.5vw, 340px);
   overflow: hidden;
+  background: linear-gradient(#7fb8de, #e8f2f4 70%, #3f6f8f 70%);
   opacity: 0; transition: opacity 0.6s ease;
 }
+:root[data-theme='dark'] .footer-scene { background: linear-gradient(#0c1430, #1d2b4f 70%, #0b1428 70%); }
 .footer-scene.ready { opacity: 1; }
-@media (max-width: 640px) { .footer-scene { aspect-ratio: auto; height: 210px; } }
+.footer-canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
 
-.footer-art {
-  display: block; width: 100%; height: 100%;
-  --a-ink: #2b2723;
-  --a-soft: #6f6860;
-  --a-paper: var(--surface);
-  --a-hatch: rgba(43, 39, 35, 0.32);
-  --a-win: var(--surface);
-  --a-lit: var(--surface);
-  --a-gold: #d9a23d;
-  --a-tile: #a8741f;
-  --a-red: #d8553a;
-  --a-leaf: #6b8f4e;
-  --a-cloth: #8fb3c9;
-  --a-sea: #7d97a6;
-  --a-night: 0;
-  --a-day: 1;
+.scene-controls {
+  max-width: var(--column); margin: 0 auto var(--sp-md); padding: 16px var(--gutter) var(--sp-md);
+  border-bottom: 1px solid var(--border-soft);
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px;
+  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em;
+  color: var(--secondary);
 }
-:root[data-theme='dark'] .footer-art {
-  --a-ink: #b7ae9f;
-  --a-soft: #7c7569;
-  --a-paper: #15140f;
-  --a-hatch: rgba(183, 174, 159, 0.18);
-  --a-win: #1d1b16;
-  --a-lit: #f0c062;
-  --a-gold: #a98232;
-  --a-tile: #6f5520;
-  --a-red: #b9533c;
-  --a-leaf: #4f6a3c;
-  --a-cloth: #50687a;
-  --a-sea: #5d7480;
-  --a-night: 1;
-  --a-day: 0;
+.scene-controls label { display: inline-flex; gap: 8px; align-items: center; }
+.scene-controls output { font-family: var(--font-display); font-size: 15px; color: var(--ink); min-width: 5ch; }
+.scene-hint { flex-basis: 100%; font-size: 11px; }
+
+/* Deslizador de hora con el mismo lenguaje píxel táctil */
+#scene-time { -webkit-appearance: none; appearance: none; flex: 1; min-width: 160px; height: 24px; background: transparent; cursor: pointer; }
+#scene-time::-webkit-slider-runnable-track { height: 4px; background: var(--ink); }
+#scene-time::-moz-range-track { height: 4px; background: var(--ink); }
+#scene-time::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 14px; height: 18px; margin-top: -7px;
+  background: var(--surface); border: 1px solid var(--ink); box-shadow: 2px 2px 0 var(--ink);
 }
+#scene-time::-moz-range-thumb { width: 14px; height: 18px; border-radius: 0; background: var(--surface); border: 1px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); }
 
-.footer-art .b    { fill: var(--a-paper); stroke: var(--a-ink); stroke-width: 1.1; stroke-linejoin: round; }
-.footer-art .l    { fill: none; stroke: var(--a-ink); stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
-.footer-art .d    { fill: none; stroke: var(--a-soft); stroke-width: 0.7; stroke-linecap: round; }
-.footer-art .h    { fill: none; stroke: var(--a-hatch); stroke-width: 0.6; }
-.footer-art .hh   { fill: none; stroke: var(--a-hatch); stroke-width: 0.5; opacity: 0.6; }
-.footer-art .win  { fill: var(--a-win); stroke: var(--a-ink); stroke-width: 0.9; }
-.footer-art .win.lit { fill: var(--a-lit); }
-.footer-art .head { fill: var(--a-paper); stroke: var(--a-ink); stroke-width: 1; }
-.footer-art .dome { fill: var(--a-gold); stroke: var(--a-ink); stroke-width: 1.1; }
-.footer-art .tile { fill: none; stroke: var(--a-tile); stroke-width: 0.7; }
-.footer-art .bell { fill: var(--a-gold); stroke: var(--a-ink); stroke-width: 0.8; }
-.footer-art .flower { fill: var(--a-red); }
-.footer-art .leaf { fill: var(--a-leaf); }
-.footer-art .awning { fill: var(--a-paper); stroke: var(--a-ink); stroke-width: 1; }
-.footer-art .aw-stripe { fill: var(--a-red); opacity: 0.85; }
-.footer-art .cloth-a { fill: var(--a-cloth); stroke: var(--a-ink); stroke-width: 0.6; }
-.footer-art .cloth-b { fill: var(--a-red); stroke: var(--a-ink); stroke-width: 0.6; }
-.footer-art .rock { fill: var(--a-paper); stroke: var(--a-ink); stroke-width: 0.9; }
-.footer-art .hull { fill: none; stroke: var(--a-red); stroke-width: 2; }
-.footer-art .wave { fill: none; stroke: var(--a-sea); stroke-width: 0.9; stroke-linecap: round; }
-.footer-art .gull { fill: none; stroke: var(--a-ink); stroke-width: 1; stroke-linecap: round; }
-.footer-art .cloud-body { fill: var(--a-paper); stroke: var(--a-ink); stroke-width: 0.9; }
-.footer-art .lampglass { fill: var(--a-lit); stroke: var(--a-ink); stroke-width: 0.6; }
-
-/* Día / noche */
-.footer-art .sun-disc { fill: #e4572e; }
-.footer-art .sun-ray { stroke: #e4572e; stroke-width: 1.4; stroke-linecap: round; }
-.footer-art .sun { opacity: var(--a-day); }
-.footer-art .moon, .footer-art .stars, .footer-art .glow,
-.footer-art .moonpath { opacity: var(--a-night); }
-.footer-art .moon-disc { fill: #efe6cf; }
-.footer-art .moon-cut { fill: var(--surface); }
-.footer-art .star { fill: #efe6cf; }
-.footer-art .glow { fill: #f0c062; fill-opacity: 0.16; }
-.footer-art .moonlight { stroke: #efe6cf; stroke-width: 1.2; stroke-linecap: round; opacity: 0.55; }
-.footer-art .cloud { opacity: calc(0.25 + var(--a-day) * 0.75); }
-
-/* Movimiento: lento y en bucle; con «reducir movimiento» la escena queda fija */
-.footer-art .cyclist { animation: artRide 30s linear infinite; }
-.footer-art .spin { transform-box: fill-box; transform-origin: center; animation: artSpin 0.8s linear infinite; }
-.footer-art .walker { animation: artWalk 80s linear infinite; }
-.footer-art .leg1 { transform-box: fill-box; transform-origin: top; animation: artStep 0.7s ease-in-out infinite alternate; }
-.footer-art .leg2 { transform-box: fill-box; transform-origin: top; animation: artStep 0.7s ease-in-out infinite alternate-reverse; }
-.footer-art .boat { animation: artBoat 70s ease-in-out infinite alternate; }
-.footer-art .oar { transform-box: fill-box; transform-origin: center; animation: artOar 2.4s ease-in-out infinite; }
-.footer-art .sail { animation: artSail 120s ease-in-out infinite alternate; }
-.footer-art .wave { animation: artWave 6s linear infinite; }
-.footer-art .w1, .footer-art .w3 { animation-duration: 8s; animation-direction: reverse; }
-.footer-art .cloud { animation: artCloud 80s ease-in-out infinite alternate; }
-.footer-art .gulls { animation: artGulls 40s ease-in-out infinite alternate; }
-.footer-art .gull { transform-box: fill-box; transform-origin: center; animation: artFlap 0.9s ease-in-out infinite alternate; }
-.footer-art .g1, .footer-art .g4 { animation-delay: -0.4s; }
-.footer-art .g2, .footer-art .g5 { animation-delay: -0.7s; }
-.footer-art .palm-top { transform-box: fill-box; transform-origin: 50% 30%; animation: artPalm 6s ease-in-out infinite alternate; }
-.footer-art .sway { transform-box: fill-box; transform-origin: top; animation: artPalm 3s ease-in-out infinite alternate; }
-.footer-art .line-bob { animation: artBob 3s ease-in-out infinite alternate; }
-.footer-art .star { animation: artTwinkle 3s ease-in-out infinite alternate; }
-.footer-art .s1 { animation-delay: -1s; animation-duration: 4s; }
-.footer-art .s2 { animation-delay: -2s; animation-duration: 2.4s; }
-.footer-art .blink { animation: artBlink 4s steps(1) infinite; }
-
-@keyframes artRide   { from { transform: translateX(-40px); } to { transform: translateX(1440px); } }
-@keyframes artSpin   { to { transform: rotate(360deg); } }
-@keyframes artWalk   { from { transform: translateX(1420px) scaleX(-1); } to { transform: translateX(-40px) scaleX(-1); } }
-@keyframes artStep   { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
-@keyframes artBoat   { from { transform: translate(140px, 0); } 50% { transform: translate(600px, 2px); } to { transform: translate(1120px, 0); } }
-@keyframes artOar    { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(10deg); } }
-@keyframes artSail   { from { transform: translateX(420px); } to { transform: translateX(1000px); } }
-@keyframes artWave   { from { transform: translateX(0); } to { transform: translateX(-24px); } }
-@keyframes artCloud  { from { translate: 0 0; } to { translate: 70px 0; } }
-@keyframes artGulls  { from { transform: translate(0, 0); } to { transform: translate(160px, -10px); } }
-@keyframes artFlap   { from { transform: scaleY(1); } to { transform: scaleY(-0.4); } }
-@keyframes artPalm   { from { transform: rotate(-2.5deg); } to { transform: rotate(2.5deg); } }
-@keyframes artBob    { from { transform: translateY(0); } to { transform: translateY(2px); } }
-@keyframes artTwinkle { from { opacity: 1; } to { opacity: 0.25; } }
-@keyframes artBlink  { 0%, 70% { fill-opacity: 1; } 71%, 100% { fill-opacity: 0.15; } }
-
-@media (prefers-reduced-motion: reduce) {
-  .footer-art * { animation: none !important; }
-  .footer-art .cyclist { transform: translateX(470px); }
-  .footer-art .walker  { transform: translateX(980px) scaleX(-1); }
-  .footer-art .boat    { transform: translateX(300px); }
-  .footer-art .sail    { transform: translateX(820px); }
-}
+.scene-now { font-family: var(--font-mono); font-size: 12px; padding: 4px 10px; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

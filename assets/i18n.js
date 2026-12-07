@@ -133,6 +133,9 @@ window.I18N = {
     'visitor.post': '',
 
     'footer.rights': '© 2026 Pedro Jesús Muñoz Cifuentes',
+    'scene.time': 'Hora en Cádiz',
+    'scene.now': 'Ahora',
+    'scene.hint': 'Toca las ventanas, las campanas, el faro o las gaviotas.',
 
     'err.lead': 'Esta página no existe. O la escribiste mal, o la moví y no dejé nota. Ya que estás aquí, hay una partida esperándote.',
     'err.home': 'Volver al inicio',
@@ -261,6 +264,9 @@ window.I18N = {
     'visitor.post': '',
 
     'footer.rights': '© 2026 Pedro Jesús Muñoz Cifuentes',
+    'scene.time': 'Time in Cádiz',
+    'scene.now': 'Now',
+    'scene.hint': 'Tap the windows, the bells, the lighthouse or the gulls.',
 
     'err.lead': 'This page does not exist. Either you mistyped it, or I moved it and left no note. Since you are here, there is a game waiting.',
     'err.home': 'Back to home',
