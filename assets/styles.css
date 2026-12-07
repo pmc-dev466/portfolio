@@ -179,6 +179,7 @@ h1, h2, h3, h4 { font-family: var(--font-sans); font-weight: 600; color: var(--i
   color: var(--body);
 }
 .prose strong { color: var(--tertiary); font-weight: 550; }
+.section-lead { margin-bottom: var(--sp-md); }
 
 section { padding-bottom: var(--sp-xl); }
 

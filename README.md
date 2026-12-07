@@ -99,10 +99,6 @@ primer rol del rotativo; el resto del archivo queda intacto. Es idempotente.
 Si se te olvida ejecutarlo, la web sigue funcionando (JavaScript pone el texto
 correcto), pero los buscadores indexarán el texto viejo.
 
-Después de tocar `i18n.js` —o cualquier CSS o JS— **sube el número de `?v=`** en
-`index.html` y `404.html`, o los visitantes que ya hayan entrado seguirán viendo la
-versión cacheada.
-
 ### Foto de perfil
 
 Deja la imagen en `images/` como `perfil.png` (también vale `.jpg`, `.jpeg` o `.webp`) y
@@ -185,9 +181,24 @@ En producción: <https://pjmc.dev>. Ese dominio aparece en `canonical`, `og:url`
 dominio propio hay que cambiarlo en esos siete sitios** y dejar una redirección desde
 el antiguo.
 
-> **Al cambiar CSS o JS, sube el número de `?v=` en los `<script>` y el `<link>` de
-> `index.html` y `404.html`.** Sin eso, quien ya haya visitado seguirá viendo la versión
-> cacheada.
+No hace falta versionar CSS ni JS a mano (`?v=`): `_headers` sirve `assets/` con
+`max-age=0, must-revalidate`, así que el navegador pregunta en cada visita y recibe la
+versión nueva en cuanto se despliega.
+
+## Seguridad
+
+`_headers` aplica una `Content-Security-Policy` estricta: solo se ejecuta JavaScript
+propio, el *beacon* de Cloudflare y el script inline del `<head>` que fija el tema, este
+último autorizado por su hash. Si tocas ese script (es idéntico en `index.html` y
+`404.html`), recalcula el hash y sustitúyelo en `_headers`:
+
+```bash
+python -c "import re,hashlib,base64;s=open('index.html',encoding='utf-8').read();print(base64.b64encode(hashlib.sha256(re.search(r'<script>(.*?)</script>',s,re.S).group(1).encode()).digest()).decode())"
+```
+
+Tampoco se admiten estilos inline (`style="…"`): van en `styles.css`. Y si añades un
+servicio externo nuevo (otro *embed*, otra API), hay que darlo de alta en la directiva
+que corresponda (`frame-src`, `connect-src`…) o el navegador lo bloqueará.
 
 ## Accesibilidad
 
