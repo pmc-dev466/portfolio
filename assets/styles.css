@@ -160,7 +160,7 @@ button { background: none; border: none; cursor: pointer; }
    centrado de las flechas del visor.
    ═══════════════════════════════════════════════════════════════ */
 .lang-switch, .icon-btn, .socials a, .card-links a,
-.btn, .btn-ghost, .lightbox-btn, .scene-now {
+.btn, .btn-ghost, .lightbox-btn, .lake-now {
   border: 1px solid var(--press);
   border-radius: 0;
   box-shadow: 2px 2px 0 var(--press);
@@ -172,14 +172,14 @@ button { background: none; border: none; cursor: pointer; }
 .btn { --press: var(--secondary); border-color: var(--ink); background-color: var(--ink); color: var(--neutral); }
 
 .icon-btn:hover, .socials a:hover, .card-links a:hover,
-.btn:hover, .btn-ghost:hover, .lightbox-btn:hover, .scene-now:hover,
+.btn:hover, .btn-ghost:hover, .lightbox-btn:hover, .lake-now:hover,
 .lang-switch:hover {
   translate: -1px -1px;
   box-shadow: 3px 3px 0 var(--press);
 }
 
 .icon-btn:active, .socials a:active, .card-links a:active,
-.btn:active, .btn-ghost:active, .lightbox-btn:active, .scene-now:active,
+.btn:active, .btn-ghost:active, .lightbox-btn:active, .lake-now:active,
 .lang-switch:active {
   translate: 2px 2px;
   box-shadow: 0 0 0 var(--press);
@@ -824,8 +824,6 @@ body.no-scroll { overflow: hidden; }
 /* ═══════════════════════════════════════════════════════════════
    FOOTER
    ═══════════════════════════════════════════════════════════════ */
-footer { border-top: 1px solid var(--border-soft); padding: var(--sp-md) 0 var(--sp-lg); }
-
 .footer-inner {
   max-width: var(--column); margin: 0 auto; padding: 0 var(--gutter);
   display: flex; align-items: center; justify-content: space-between;
@@ -840,42 +838,74 @@ footer { border-top: 1px solid var(--border-soft); padding: var(--sp-md) 0 var(-
 
 .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
 
-/* ── Footer ilustrado (assets/footer-scene.js) ── */
-footer { border-top: 0; padding-top: 0; }
-
-.footer-scene {
-  position: relative;
-  height: clamp(240px, 22.5vw, 340px);
-  overflow: hidden;
-  background: linear-gradient(#7fb8de, #e8f2f4 70%, #3f6f8f 70%);
-  opacity: 0; transition: opacity 0.6s ease;
+/* ── Escena del embalse (assets/footer-lake.js) ──
+   Los cinco colores los fija el script según el momento del día; estos
+   son los de la noche, que valen también sin JS. */
+.lake {
+  --lake-ink: #0a1024;
+  --lake-deep: #142449;
+  --lake-mid: #274472;
+  --lake-light: #6590b5;
+  --lake-cream: #fbe9b8;
+  margin-top: var(--sp-lg);
 }
-:root[data-theme='dark'] .footer-scene { background: linear-gradient(#0c1430, #1d2b4f 70%, #0b1428 70%); }
-.footer-scene.ready { opacity: 1; }
-.footer-canvas { display: block; width: 100%; height: 100%; touch-action: pan-y; }
 
-.scene-controls {
-  max-width: var(--column); margin: 0 auto var(--sp-md); padding: 16px var(--gutter) var(--sp-md);
-  border-bottom: 1px solid var(--border-soft);
-  display: flex; align-items: center; flex-wrap: wrap; gap: 10px 14px;
-  font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.04em;
-  color: var(--secondary);
+.lake-scene { display: none; position: relative; height: 444px; overflow: hidden; }
+.lake.ready .lake-scene { display: block; }
+.lake-canvas { position: absolute; left: 0; top: 0; image-rendering: pixelated; }
+
+.lake-info {
+  position: relative; pointer-events: none;
+  max-width: var(--column); margin: 0 auto; padding: 0 var(--gutter); top: 54px;
+  color: var(--lake-cream);
 }
-.scene-controls label { display: inline-flex; gap: 8px; align-items: center; }
-.scene-controls output { font-family: var(--font-display); font-size: 15px; color: var(--ink); min-width: 5ch; }
-.scene-hint { flex-basis: 100%; font-size: 11px; }
+.lake-scene.flash .lake-info { color: var(--lake-ink); }
+.lake-place { font-family: var(--font-display); font-size: 26px; line-height: 1.2; }
+.lake-status { font-family: var(--font-mono); font-size: 13px; margin-top: 4px; }
 
-/* Deslizador de hora con el mismo lenguaje píxel táctil */
-#scene-time { -webkit-appearance: none; appearance: none; flex: 1; min-width: 160px; height: 24px; background: transparent; cursor: pointer; }
-#scene-time::-webkit-slider-runnable-track { height: 4px; background: var(--ink); }
-#scene-time::-moz-range-track { height: 4px; background: var(--ink); }
-#scene-time::-webkit-slider-thumb {
-  -webkit-appearance: none; width: 14px; height: 18px; margin-top: -7px;
-  background: var(--surface); border: 1px solid var(--ink); box-shadow: 2px 2px 0 var(--ink);
+.lake-bar { background: var(--lake-ink); padding: var(--sp-md) 0 var(--sp-lg); transition: background-color 0.5s steps(5); }
+.lake-bar .footer-inner span, .lake-bar .footer-inner a { color: var(--lake-cream); }
+.lake-bar .footer-inner a:hover { color: var(--lake-cream); text-decoration: underline; text-underline-offset: 4px; }
+.lake :focus-visible { outline-color: var(--lake-cream); }
+
+.lake-controls { display: none; position: relative; max-width: var(--column); margin: 0 auto 60px; padding: 0 var(--gutter); }
+.lake.ready .lake-controls { display: block; }
+.lake-timeline { position: relative; height: 72px; display: flex; align-items: flex-end; }
+.lake-hours { display: block; image-rendering: pixelated; }
+
+/* El deslizador nativo cubre las barras, invisible: lo que se ve es el
+   canvas. El tirador mide lo mismo que THUMB en el script. */
+#lake-time {
+  -webkit-appearance: none; appearance: none;
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
+  background: transparent; cursor: grab; touch-action: pan-y;
 }
-#scene-time::-moz-range-thumb { width: 14px; height: 18px; border-radius: 0; background: var(--surface); border: 1px solid var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+#lake-time:active { cursor: grabbing; }
+#lake-time::-webkit-slider-runnable-track { height: 100%; background: transparent; }
+#lake-time::-moz-range-track { height: 100%; background: transparent; }
+#lake-time::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 100%; background: transparent; border: 0; }
+#lake-time::-moz-range-thumb { width: 28px; height: 100%; background: transparent; border: 0; }
 
-.scene-now { font-family: var(--font-mono); font-size: 12px; padding: 4px 10px; }
+.lake-ticks {
+  display: flex; justify-content: space-between; margin-top: 8px; padding: 0 5px;
+  font-family: var(--font-mono); font-size: 11px; color: var(--lake-cream);
+}
+
+.lake-now {
+  --press: var(--lake-cream);
+  position: absolute; left: 50%; top: calc(100% + 10px); transform: translateX(-50%);
+  font-family: var(--font-mono); font-size: 12px; padding: 5px 10px;
+  color: var(--lake-cream); background-color: var(--lake-ink);
+}
+.lake-now[hidden] { display: none; }
+
+@media (max-width: 760px) {
+  .lake-scene { height: 340px; }
+  .lake-info { top: 40px; }
+  .lake-place { font-size: 20px; }
+  .lake-status { font-size: 12px; }
+  .lake-timeline { height: 48px; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

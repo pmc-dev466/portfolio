@@ -579,24 +579,31 @@
 
   </main>
 
-  <footer>
-    <!-- Footer ilustrado: el Campo del Sur de Cádiz en canvas, con el cielo
-         a la hora real de Cádiz y elementos interactivos. Lo dibuja
-         assets/footer-scene.js; el canvas es decorativo (aria-hidden) y el
-         control de hora es un deslizador normal, accesible con teclado. -->
-    <div class="footer-scene" id="footer-scene"></div>
-    <div class="scene-controls">
-      <label for="scene-time"><span data-i18n="scene.time">Hora en Cádiz</span> <output id="scene-time-label">--:--</output></label>
-      <input type="range" id="scene-time" min="0" max="1439" step="5" value="720">
-      <button type="button" class="scene-now" id="scene-now" hidden data-i18n="scene.now">Ahora</button>
-      <span class="scene-hint" data-i18n="scene.hint">Toca las ventanas, las campanas, el faro o las gaviotas.</span>
+  <footer class="lake" id="lake">
+    <!-- Escena en pixel art de assets/footer-lake.js: los canvas son
+         decorativos (aria-hidden) y la línea de tiempo es un deslizador
+         nativo. Sin JS queda solo la barra con los enlaces. -->
+    <div class="lake-scene" id="lake-scene">
+      <div class="lake-info">
+        <p class="lake-place" data-i18n="lake.place">Sierra de Cádiz</p>
+        <p class="lake-status" id="lake-status"></p>
+      </div>
     </div>
-    <div class="footer-inner">
-      <span data-i18n="footer.rights">© 2026 Pedro Jesús Muñoz Cifuentes</span>
-      <div class="footer-links">
-        <a href="#perfil" data-i18n="nav.profile">Perfil</a>
-        <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
-        <a href="#contacto" data-i18n="nav.contact">Contacto</a>
+    <div class="lake-bar">
+      <div class="lake-controls">
+        <div class="lake-timeline" id="lake-timeline">
+          <input type="range" id="lake-time" min="0" max="1435" step="5" value="720" data-i18n-title="a11y.lakeTime" title="Hora del día en la escena" aria-label="Hora del día en la escena">
+        </div>
+        <div class="lake-ticks" aria-hidden="true"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>
+        <button type="button" class="lake-now" id="lake-now" hidden data-i18n="lake.now">Volver a ahora</button>
+      </div>
+      <div class="footer-inner">
+        <span data-i18n="footer.rights">© 2026 Pedro Jesús Muñoz Cifuentes</span>
+        <div class="footer-links">
+          <a href="#perfil" data-i18n="nav.profile">Perfil</a>
+          <a href="#proyectos" data-i18n="nav.projects">Proyectos</a>
+          <a href="#contacto" data-i18n="nav.contact">Contacto</a>
+        </div>
       </div>
     </div>
   </footer>
@@ -628,7 +635,7 @@
   <script src="assets/gallery.js"></script>
   <script src="assets/i18n.js"></script>
   <script src="assets/app.js"></script>
-  <script src="assets/footer-scene.js" defer></script>
+  <script src="assets/footer-lake.js" defer></script>
 
 </body>
 
